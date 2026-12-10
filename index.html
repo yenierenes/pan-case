@@ -35,6 +35,7 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 .lt .ph{border-color:#8f8f95;background:#eeeeee;color:#4f4f55}
 .vl{font-size:12px;color:#9a9a9a;margin-top:10px;line-height:1.5}.lt .vl{color:#55555b}
 .g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}.g5{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.res>div{display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:0}.res .num{align-self:end}.tx{column-gap:64px}.g2.tx>*{border-top:1px solid var(--line);padding-top:20px}.lt .g2.tx>*{border-top-color:rgba(18,18,18,.18)}.tx>.ls li:first-child{border-top:0;padding-top:0}.tx>.ls li:last-child{padding-bottom:0}.split>div{display:flex;flex-direction:column}.split .film-slot{margin-top:auto}
 .ls{list-style:none;margin:0;padding:0}.ls li{border-top:1px solid var(--line);padding:14px 0;font-size:16px;line-height:1.6}.lt .ls li{border-top-color:rgba(18,18,18,.18)}
 .navy{background:#0A1538;border-radius:6px;position:relative;overflow:hidden}.arc{position:absolute;border-radius:50%;border:1.5px solid rgba(187,190,205,.22);box-sizing:border-box}
 .rh{font-family:'Red Hat Display',sans-serif}
@@ -134,8 +135,8 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 .two .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-size:12px;letter-spacing:.09em;text-transform:uppercase;font-weight:700;color:var(--acc)}
 .two .mid::before,.two .mid::after{content:"";width:1px;flex:1;background:rgba(18,18,18,.2)}
 .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.tags span{font-size:13px;border:1px solid currentColor;border-radius:999px;padding:5px 12px;opacity:.75}
-.got{columns:2;column-gap:89px;margin-top:40px}.got li{break-inside:avoid}
-@media (max-width:860px){.kick{font-size:20px}.keep2{grid-template-columns:repeat(2,minmax(0,1fr))!important}.g5{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:18px!important}.g5>div{font-size:20px!important}.bigq{font-size:34px!important}.cta-h{font-size:40px!important}.hs{display:flex!important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:0 20px 20px}.hs>div{flex:0 0 68vw;scroll-snap-align:center}.phones,.phones.p3{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:40px -20px 0;padding:0 20px 28px;max-width:none}.phones>div{flex:0 0 62vw;scroll-snap-align:center;margin-top:0!important}.phone{border-radius:38px;padding:9px}.phone img,.phone video{border-radius:30px}.two{grid-template-columns:1fr}.two .mid{flex-direction:row}.two .mid::before,.two .mid::after{height:1px;width:auto}.got{columns:1}.reel img{height:170px}.tabbar{margin-top:36px}.tab{font-size:13px;padding:8px 12px}.win .bar{height:26px}.two .card{padding:24px}.two .card h3{font-size:26px}}
+.got{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:89px;margin-top:40px}.got li{break-inside:avoid}
+@media (max-width:860px){.kick{font-size:20px}.keep2{grid-template-columns:repeat(2,minmax(0,1fr))!important}.g5{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:18px!important}.g5>div{font-size:20px!important}.bigq{font-size:34px!important}.cta-h{font-size:40px!important}.hs{display:flex!important;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin-left:-20px;margin-right:-20px;padding:0 20px 20px}.hs>div{flex:0 0 68vw;scroll-snap-align:center}.phones,.phones.p3{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin:40px -20px 0;padding:0 20px 28px;max-width:none}.phones>div{flex:0 0 62vw;scroll-snap-align:center;margin-top:0!important}.phone{border-radius:38px;padding:9px}.phone img,.phone video{border-radius:30px}.two{grid-template-columns:1fr}.two .mid{flex-direction:row}.two .mid::before,.two .mid::after{height:1px;width:auto}.got{grid-template-columns:minmax(0,1fr)}.reel img{height:170px}.tabbar{margin-top:36px}.tab{font-size:13px;padding:8px 12px}.win .bar{height:26px}.two .card{padding:24px}.two .card h3{font-size:26px}}
 
 @media (max-width:860px){.h1{font-size:40px}.h2{font-size:34px}.num{font-size:48px}.lead{font-size:16px}.g2,.g3,.g4,.g5,.split{grid-template-columns:minmax(0,1fr)}.wrap{padding:0 20px}.split>div{padding:64px 20px}.sec{padding:72px 0}.fn{height:auto}.fc{position:static;width:100%!important;gap:10px;margin-bottom:16px}.fn svg{display:none}.mq span{font-size:56px}.stage{width:60%}.hero{height:min(62vh,520px);min-height:380px}.hero-logo img{width:58%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .rvi{opacity:1;transform:none;clip-path:none}.js .draw path{stroke-dashoffset:0}.stage .word{opacity:0}}
@@ -268,7 +269,7 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <div class="eb">01 · Brand Strategy</div>
 <h2 class="h2" style="margin-top:20px">Built on What PAN <em>Already Had</em></h2>
 <p class="kick">Keep the name. Change everything that was holding it back.</p>
-<div class="g2" style="margin-top:48px;align-items:start">
+<div class="g2 tx" style="margin-top:48px;align-items:start">
 <p class="p">We studied 30+ global security brands, plus sector leaders and local competitors. The standouts share three traits: a memorable name, a mark that reads from across the street and a signature of their own. Our first rule: keep the name and its memory.</p>
 <ul class="ls">
 <li>Ten brand keywords, from trust to quick response</li>
@@ -286,7 +287,7 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <div class="eb">02 · Logo Design</div>
 <h2 class="h2" style="margin-top:20px">Three Letters, One Dome, <em>One Line</em></h2>
 <p class="kick">A mark that says security without needing the word.</p>
-<div class="g2" style="margin-top:48px;align-items:start">
+<div class="g2 tx" style="margin-top:48px;align-items:start">
 <p class="p">PAN is three letters with a strong sound, so the name now stands alone. We tested seven type directions and chose a heavier, sharper logotype: in security, trust starts with the letters. Above it sits a dome from PAN's design language, carrying the meaning of security; below, a signature line steadies the mark.</p>
 <ul class="ls">
 <li>Eight emblem ideas, narrowed to the dome</li>
@@ -304,7 +305,7 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <div class="eb">03 · Visual Identity</div>
 <h2 class="h2" style="margin-top:20px">The Dome Became <em>the Grid</em></h2>
 <p class="kick">One arc, drawn once, organises every touchpoint.</p>
-<div class="g2" style="margin-top:48px;align-items:start">
+<div class="g2 tx" style="margin-top:48px;align-items:start">
 <div><p class="p">We drew the dome once and let it set every composition. Large arcs frame slides and guideline pages; PAN Blue leads the palette; Red Hat Display carries every headline. Line icons and interface imagery give PAN the feel of a technology company, not an alarm catalog.</p>
 <p class="p" style="margin-top:18px">The same rules now run from a business card to a siren on a wall. That is the point: a customer meets PAN on a van, a warning sticker and a phone screen long before reading a brochure.</p></div>
 <ul class="ls">
@@ -323,7 +324,7 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <div class="eb">04 · Website</div>
 <h2 class="h2" style="margin-top:20px">Every Page Tells <em>Its Own Story</em></h2>
 <p class="kick">Each service gets the story format that explains it best.</p>
-<div class="g2" style="margin-top:48px;align-items:start">
+<div class="g2 tx" style="margin-top:48px;align-items:start">
 <div><p class="p">We designed and built the website on the finished rebrand, after studying local and global examples. Each solution page borrows the story format that suits it, often from other industries. Home security compares wired, wireless and hybrid systems; fire detection follows the alert chain; cameras open as a bento grid.</p>
 <p class="p" style="margin-top:18px">We also built it. The site runs on Shopify as 31 custom sections, each one editable in the theme editor, so PAN's team can change a headline, swap a photo or reorder a page without a developer. Motion appears where it explains something: a signal travelling to the call center, a wheel of solutions, a map of the service area.</p></div>
 <ul class="ls">
@@ -344,7 +345,7 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <div class="eb">05 · Lead Funnel</div>
 <h2 class="h2" style="margin-top:20px">Visitors Choose a Need, <em>Not a Product</em></h2>
 <p class="kick">Every path ends at one door: a free on-site survey.</p>
-<div class="g2" style="margin-top:48px;align-items:start">
+<div class="g2 tx" style="margin-top:48px;align-items:start">
 <div><p class="p">We greet visitors in their own words, from “I want to protect my home” to “I want support for my existing system”. Each card opens a solution page that answers before it asks. Every path, from search or the homepage, ends at the same door: a free on-site survey.</p>
 <p class="p" style="margin-top:18px">The form asks for four things: a name, a phone number, an e-mail and the solution wanted. Everything else waits for the survey visit, which is where a real quote starts.</p></div>
 <ul class="ls">
@@ -363,7 +364,7 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <div class="eb">06 · Quote &amp; Payment App</div>
 <h2 class="h2" style="margin-top:20px">A Quote Is <em>Not a Cart</em></h2>
 <p class="kick">The sales team builds a quote where the store already lives.</p>
-<div class="g2" style="margin-top:48px;align-items:start">
+<div class="g2 tx" style="margin-top:48px;align-items:start">
 <div><p class="p">The survey request is where the website's job ends and the sale begins. We built a custom app that runs inside PAN's Shopify admin, so the sales team prepares each quote where the store already lives. They pick a customer and a project, add items from a shared library or a ready-made package, set prices for that job and publish. Shopify supplies the draft order, the tax and total calculation and the checkout; the workflow, data model and screens on top are ours.</p>
 <p class="p" style="margin-top:18px">Nothing is typed twice. A library holds every product and service with its code, unit and price; packages bundle the items that always travel together; a spreadsheet can be pasted in and checked row by row before anything is saved. Prices in a published quote stay as they were, even when the library changes later.</p></div>
 <ul class="ls">
@@ -383,7 +384,7 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <div class="eb">07 · Customer Quote</div>
 <h2 class="h2" style="margin-top:20px">The Quote Looks <em>Like PAN, Too</em></h2>
 <p class="kick">The customer gets a page, not a payment link.</p>
-<div class="g2" style="margin-top:48px;align-items:start">
+<div class="g2 tx" style="margin-top:48px;align-items:start">
 <div><p class="p">The customer never sees the Shopify admin, and does not get a bare payment link. A secure link opens a quote page we designed in PAN's identity: the project, the system scope, items grouped into packages, installation and warranty terms, discounts and totals. From there one button leads to a checkout prepared for that quote, and the page confirms the payment once Shopify reports it.</p>
 <p class="p" style="margin-top:18px">It reads like a proposal, not an invoice: what the system covers, how installation will run, what is guaranteed, and only then what it costs.</p></div>
 <ul class="ls">
@@ -406,7 +407,7 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <div class="eb">08 · Engineering</div>
 <h2 class="h2" style="margin-top:20px">Built to Be Trusted <em>with Money</em></h2>
 <p class="kick">A quote is a commercial record. We built it like one.</p>
-<div class="g2" style="margin-top:48px;align-items:start">
+<div class="g2 tx" style="margin-top:48px;align-items:start">
 <p class="p">A quote is a commercial record, so we treated it as one. Publishing a quote locks it as a revision: later changes to the library, a package or the customer leave it untouched, and a payment is always matched to the exact revision it paid for. Shopify stays the single authority on tax, rounding and totals, and the amount is checked against Shopify again before a customer is sent to checkout.</p>
 <ul class="ls">
 <li>Quote links stored as digests, not plain text, and replaceable at any time</li>
@@ -469,7 +470,7 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <div class="wrap">
 <div class="eb">Results</div>
 <p class="lead" style="margin-top:24px;font-size:30px;line-height:1.3;max-width:900px">[One-line reading of the results, once the data is in.]</p>
-<div class="g4" style="margin-top:64px;row-gap:48px">
+<div class="g4 res" style="margin-top:64px;row-gap:48px">
 <div><div class="num" style="font-size:56px">[+XX%]</div><div class="p" style="margin-top:14px">organic clicks</div><div class="vl">Google Search Console, 3 months before launch vs. latest 3 months</div></div>
 <div><div class="num" style="font-size:56px">[XX]</div><div class="p" style="margin-top:14px">survey requests per month</div><div class="vl">Form, WhatsApp and call clicks · GA4, [month–month 2026]</div></div>
 <div><div class="num" style="font-size:56px">[XX%]</div><div class="p" style="margin-top:14px">of new leads from organic search</div><div class="vl">GA4, [month–month 2026]</div></div>
