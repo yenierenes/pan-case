@@ -2,8 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PAN Güvenlik — Case</title>
 <meta name="claude:search" content="Case study page by a design agency about the rebrand, website and quote app created for PAN Güvenlik, a Turkish security company. Dark editorial layout with large images and short videos covering the new identity, the corporate website and the quote tool.">
+<style>@media (max-width:860px){.pan-swatches{grid-template-columns:repeat(4,minmax(0,1fr))!important;row-gap:20px!important}.pan-swatches .rh{overflow-wrap:anywhere}.panel:has(.pan-swatches){padding:24px!important}}@media (max-width:480px){.pan-swatches{grid-template-columns:repeat(3,minmax(0,1fr))!important}}</style>
 </head>
 <body>
 <x-dc>
@@ -137,6 +139,24 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 
 @media (max-width:860px){.h1{font-size:40px}.h2{font-size:34px}.num{font-size:48px}.lead{font-size:16px}.g2,.g3,.g4,.g5,.split{grid-template-columns:minmax(0,1fr)}.wrap{padding:0 20px}.split>div{padding:64px 20px}.sec{padding:72px 0}.fn{height:auto}.fc{position:static;width:100%!important;gap:10px;margin-bottom:16px}.fn svg{display:none}.mq span{font-size:56px}.stage{width:60%}.hero{height:min(62vh,520px);min-height:380px}.hero-logo img{width:58%}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv,.js .rvi{opacity:1;transform:none;clip-path:none}.js .draw path{stroke-dashoffset:0}.stage .word{opacity:0}}
+
+/* film scenes: the case film's scenes, drawn live by js/film-scenes.js. The poster is the scene's final frame
+   (and the no-JS fallback); the 16:9 box is reserved up front, so mounting a player never shifts the layout. */
+.film-scene{position:relative;width:100%;aspect-ratio:16/9;border-radius:6px;overflow:hidden;background:#121212;box-shadow:0 0 0 1px rgba(255,255,255,.1),0 40px 80px -30px rgba(0,0,0,.6);contain:layout paint}
+.lt .film-scene{box-shadow:0 0 0 1px rgba(18,18,18,.1),0 40px 80px -36px rgba(18,18,18,.35)}
+.film-scene>.film-poster{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;border-radius:0}
+.film-scene.is-live>.film-poster{opacity:0}
+.film-stage{position:absolute;inset:0}
+.film-replay{position:absolute;right:14px;bottom:14px;z-index:2;width:40px;height:40px;border-radius:50%;border:0;padding:0;margin:0;display:flex;align-items:center;justify-content:center;background:rgba(18,18,18,.6);color:#fff;cursor:pointer;opacity:0;transform:translateY(4px);transition:opacity .25s,transform .25s var(--ease),background .25s;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);box-shadow:0 0 0 1px rgba(255,255,255,.2)}
+.film-replay svg{width:18px;height:18px;display:block}
+.film-scene:hover .film-replay,.film-replay:focus-visible{opacity:1;transform:none}
+.film-replay:hover{background:var(--acc)}
+.film-replay:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.film-replay[hidden]{display:none}
+@media (hover:none){.film-replay{opacity:1;transform:none}}
+.split>div{display:flex;flex-direction:column}
+.split .film-slot{margin-top:auto;padding-top:48px}
+@media (max-width:600px){.film-scene{width:100vw;max-width:none!important;margin-left:calc(50% - 50vw)!important;margin-right:0!important;border-radius:0;box-shadow:none!important}.split .film-slot{padding-top:40px}}
 </style>
 </helmet>
 
@@ -168,6 +188,7 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 </div>
 </div>
 <div>
+<div class="film-scene" data-scene="S01" style="margin-bottom:40px"><img class="film-poster" src="film/posters/S01.webp" alt="Animation: a year counter rolls from 2000 to 2026 above four facts (25+ years, 100+ dealers, 2 mergers, 1 acquisition), then PAN Güvenlik holds under the arc" width="1280" height="720" loading="lazy" decoding="async"></div>
 <p class="p">PAN Güvenlik designs, installs and monitors alarm, camera and fire detection systems for homes and businesses, backed by a 24/7 alarm call center. Since 2000 it has built a network of 100+ dealers across Türkiye and grown through two mergers and an acquisition.</p>
 <p class="p" style="margin-top:22px">The name was well known. Its logo and website had not caught up with the corporate company it had become.</p>
 <p class="p" style="margin-top:22px">And PAN rarely sells a single product. A job is a system of cameras, detectors, installation and monitoring, scoped and priced for one site.</p>
@@ -202,10 +223,12 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <li>Whatever changed, customers had to recognize PAN on day one.</li>
 <li>A security system is quoted per site, not picked off a shelf. A standard store cart could not sell it.</li>
 </ul>
+<div class="film-slot"><div class="film-scene" data-scene="S02"><img class="film-poster" src="film/posters/S02.webp" alt="Animation: the old PAN logo stays the same size while dome arcs grow beside it, under “The company had grown. Its image had not.”" width="1280" height="720" loading="lazy" decoding="async"></div></div>
 </div>
 <div class="lt" style="background:#fff;color:#121212">
 <h2>Our Role</h2>
 <p class="p">Strategy came first. We studied PAN's audience and its market, then designed for the company PAN was becoming, not only the one it was. Every piece followed from that: the logo, the identity system and its guidelines, then the website, designed and built page by page on Shopify. Last came the software: a custom app inside PAN's Shopify admin that turns a site survey into a branded quote and a payment.</p>
+<div class="film-slot"><div class="film-scene" data-scene="S03"><img class="film-poster" src="film/posters/S03.webp" alt="Animation: “Raising PAN, Not Replacing It”, with “Replacing” struck through, above the six services" width="1280" height="720" loading="lazy" decoding="async"></div></div>
 </div>
 </section>
 <section style="background:#121212;padding:24px 0 0">
@@ -239,6 +262,7 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <div class="eb">The Shape of the Work</div>
 <h2 class="h2" style="margin-top:20px">One Brand, <em>Two Jobs</em></h2>
 <p class="kick">A security company has to be trusted before it is called, and precise once it is.</p>
+<div class="film-scene" data-scene="S13" style="margin-top:56px"><img class="film-poster" src="film/posters/S13.webp" alt="Animation: one brand, two jobs, one partner" width="1280" height="720" loading="lazy" decoding="async"></div>
 <div class="two">
 <div class="card"><div class="eb" style="color:#6b6b70">Blocks 01 – 05</div><h3>Win the customer</h3><p class="p">Make PAN recognisable everywhere it appears, then bring a visitor from a need to a free survey request.</p><div class="tags"><span>Brand strategy</span><span>Logo</span><span>Identity system</span><span>Website</span><span>Lead funnel</span></div></div>
 <div class="mid">Survey request</div>
@@ -261,7 +285,8 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <li>One-color use as a hard requirement</li>
 </ul>
 </div>
-<div class="navy" style="margin-top:56px;width:100%;aspect-ratio:16/9;padding:7% 8%;box-sizing:border-box">
+<div class="film-scene" data-scene="S04" style="margin-top:56px"><img class="film-poster" src="film/posters/S04.webp" alt="Animation: thirty-two anonymous brand tiles and three findings, then the tiles fall away and PAN takes the centre: rule one, keep the name" width="1280" height="720" loading="lazy" decoding="async"></div>
+<div class="navy" style="margin-top:24px;width:100%;aspect-ratio:16/9;padding:7% 8%;box-sizing:border-box">
 <div class="arc" style="width:90%;aspect-ratio:1/1;left:5%;top:58%"></div>
 <div class="g5 rh" style="position:relative;row-gap:36px;height:100%;align-content:center">
 <div style="font-weight:800;font-size:30px;color:#fff">Trust</div><div style="font-weight:800;font-size:30px;color:#fff">Protection</div><div style="font-weight:800;font-size:30px;color:#fff">Control</div><div style="font-weight:800;font-size:30px;color:#fff">Oversight</div><div style="font-weight:800;font-size:30px;color:#fff">Clarity</div>
@@ -285,7 +310,8 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <li>Four versions, all clear in one color</li>
 </ul>
 </div>
-<img src="images/pan_m08-logo_01_process-wall.webp" alt="Type studies, emblem ideas and logo directions, with the final logo at the centre" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:6px;margin-top:56px;">
+<div class="film-scene" data-scene="S05" style="margin-top:56px"><img class="film-poster" src="film/posters/S05.webp" alt="Animation: sixteen logo directions narrow to one; the PAN logo builds from letters, dome and line, the descriptor changes, and the mark settles into four versions" width="1280" height="720" loading="lazy" decoding="async"></div>
+<img src="images/pan_m08-logo_01_process-wall.webp" alt="Type studies, emblem ideas and logo directions, with the final logo at the centre" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:center;border-radius:6px;margin-top:24px;">
 <div style="margin-top:24px;width:100%;aspect-ratio:16/9;background:#fff;border-radius:6px;position:relative;display:flex;align-items:center;justify-content:center">
 <div style="position:relative;width:40%;aspect-ratio:3258/2289;outline:1px dashed #00ADC1;outline-offset:28px;margin-right:16%">
 <img src="logos/pan_logo.svg" alt="PAN logo used for the anatomy diagram" style="width:100%;height:100%;display:block">
@@ -318,8 +344,9 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <li>Field pieces: outdoor siren, warning stickers, service van</li>
 </ul>
 </div>
-<div class="panel" style="margin-top:56px;background:#fff;border-radius:6px;padding:48px;box-sizing:border-box;color:#0A1538">
-<div style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px">
+<div class="film-scene" data-scene="S06" style="margin-top:56px"><img class="film-poster" src="film/posters/S06.webp" alt="Animation: one dome arc multiplies into a layout grid, the palette and typeface ride in, and twenty touchpoints settle in a fan under one arc" width="1280" height="720" loading="lazy" decoding="async"></div>
+<div class="panel" style="margin-top:24px;background:#fff;border-radius:6px;padding:48px;box-sizing:border-box;color:#0A1538">
+<div class="pan-swatches" style="display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px">
 <div><div style="aspect-ratio:1/1.2;background:#003399;border-radius:4px"></div><div class="rh" style="margin-top:10px;font-size:13px;font-weight:700">PAN Mavisi</div><div class="rh" style="font-size:12px;color:#55555b">#003399 · 287 C</div></div>
 <div><div style="aspect-ratio:1/1.2;background:#0A1538;border-radius:4px"></div><div class="rh" style="margin-top:10px;font-size:13px;font-weight:700">Koyu Lacivert</div><div class="rh" style="font-size:12px;color:#55555b">#0A1538 · 2767 C</div></div>
 <div><div style="aspect-ratio:1/1.2;background:#BBBECD;border-radius:4px"></div><div class="rh" style="margin-top:10px;font-size:13px;font-weight:700">Açık Gri</div><div class="rh" style="font-size:12px;color:#55555b">#BBBECD</div></div>
@@ -362,7 +389,8 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <li>One page and one title per service, ready for search</li>
 </ul>
 </div>
-<div style="margin-top:56px"><div class="win wl"><div class="bar"><i></i><i></i><i></i><span>pan.com.tr</span></div><img src="images/pan_m08-web_01_home-desktop.webp" alt="PAN website home page: hero with the free survey form" loading="lazy" style="display:block;width:100%;height:auto;"></div></div>
+<div class="film-scene" data-scene="S07" style="margin-top:56px"><img class="film-poster" src="film/posters/S07.webp" alt="Animation: the website plays in a browser, five solution pages are dealt one by one, then three phones rise into view" width="1280" height="720" loading="lazy" decoding="async"></div>
+<div style="margin-top:24px"><div class="win wl"><div class="bar"><i></i><i></i><i></i><span>pan.com.tr</span></div><img src="images/pan_m08-web_01_home-desktop.webp" alt="PAN website home page: hero with the free survey form" loading="lazy" style="display:block;width:100%;height:auto;"></div></div>
 <div class="cap">Home page. The survey form sits in the first screen, before anything else is asked of the visitor.</div>
 <div class="tabs" data-tabs data-norv><div class="tabbar" role="tablist"><button type="button" class="tab on" aria-selected="true">Home security · compare</button><button type="button" class="tab" aria-selected="false">Cameras · bento</button><button type="button" class="tab" aria-selected="false">Fire · alert chain</button><button type="button" class="tab" aria-selected="false">Alarm center · signal flow</button><button type="button" class="tab" aria-selected="false">Business · sectors</button></div><div class="win"><div class="bar"><i></i><i></i><i></i><span>pan.com.tr · solution pages</span></div><div class="panes" style="aspect-ratio:2352/1197"><img class="pane on" src="images/pan_m08-web_02_home-security-compare.webp" alt="Home Security page: wired, wireless and hybrid systems compared" loading="lazy" style="object-fit:cover"><img class="pane" src="images/pan_m08-web_02_camera-bento.webp" alt="Camera Systems page: capabilities as a bento grid" loading="lazy" style="object-fit:cover"><img class="pane" src="images/pan_m08-web_02_fire-alert-chain.webp" alt="Fire Detection page: the alert chain step by step" loading="lazy" style="object-fit:cover"><img class="pane" src="images/pan_m08-web_02_alarm-signal-flow.webp" alt="Alarm Call Center page: how a signal travels" loading="lazy" style="object-fit:cover"><img class="pane" src="images/pan_m08-web_02_business-sector-tabs.webp" alt="Business Security page: solutions by sector" loading="lazy" style="object-fit:cover"></div></div></div>
 <div class="cap">Five solution pages, five ways of explaining. Each tab is the signature section of one page.</div>
@@ -392,7 +420,8 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <li>Privacy note and same-day reply promise beside the form</li>
 </ul>
 </div>
-<div class="navy" style="margin-top:56px;padding:48px 48px 64px;box-sizing:border-box">
+<div class="film-scene" data-scene="S08" style="margin-top:56px"><img class="film-poster" src="film/posters/S08.webp" alt="Animation: five intent cards lead through five pages to one free on-site survey form, and its button is pressed" width="1280" height="720" loading="lazy" decoding="async"></div>
+<div class="navy" style="margin-top:24px;padding:48px 48px 64px;box-sizing:border-box">
 <div class="rh" style="display:flex;justify-content:space-between;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#8f96b5;margin-bottom:18px"><span style="width:34%">Niyet kartı · ana sayfa</span><span style="width:26%">Sayfa + SSS</span><span style="width:26%">Tek kapı</span></div>
 <div class="fn rh">
 <svg class="draw" viewBox="0 0 1000 340" preserveAspectRatio="none" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%">
@@ -449,7 +478,8 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <li>Totals previewed by Shopify itself, so the editor shows the amount the customer will pay</li>
 </ul>
 </div>
-<div style="margin-top:56px"><div class="win wl"><div class="bar"><i></i><i></i><i></i><span>Shopify admin · PAN Teklif</span></div><img src="images/pan_m08-app_01_quote-editor.webp" alt="The PAN quote editor inside Shopify admin: two packages, services, a line discount and totals" loading="lazy" style="display:block;width:100%;height:auto;"></div></div>
+<div class="film-scene" data-scene="S09+S10" style="margin-top:56px"><img class="film-poster" src="film/posters/S09-S10.webp" alt="Animation: “A quote is not a cart.”, then the quote editor inside Shopify admin with customer, project, packages and price picked out in turn" width="1280" height="720" loading="lazy" decoding="async"></div>
+<div style="margin-top:24px"><div class="win wl"><div class="bar"><i></i><i></i><i></i><span>Shopify admin · PAN Teklif</span></div><img src="images/pan_m08-app_01_quote-editor.webp" alt="The PAN quote editor inside Shopify admin: two packages, services, a line discount and totals" loading="lazy" style="display:block;width:100%;height:auto;"></div></div>
 <div class="cap">The quote editor inside Shopify admin: two packages, two services, one line discount, and a total calculated by Shopify. Sample data on a development store.</div>
 <div class="tabs" data-tabs data-norv><div class="tabbar" role="tablist"><button type="button" class="tab on" aria-selected="true">Library</button><button type="button" class="tab" aria-selected="false">Package</button><button type="button" class="tab" aria-selected="false">Customer and project</button><button type="button" class="tab" aria-selected="false">Bulk import</button></div><div class="win wl"><div class="bar"><i></i><i></i><i></i><span>Shopify admin · PAN Teklif</span></div><div class="panes" style="aspect-ratio:16/9"><img class="pane on" src="images/pan_m08-app_03_library.webp" alt="Product and service library with codes, categories and prices" loading="lazy" style="object-fit:contain"><img class="pane" src="images/pan_m08-app_03_package.webp" alt="A reusable camera system package built from library items" loading="lazy" style="object-fit:contain"><img class="pane" src="images/pan_m08-app_02_customer-project.webp" alt="Customer record with company details, contact and project" loading="lazy" style="object-fit:contain"><img class="pane" src="images/pan_m08-app_04_bulk-entry.webp" alt="Bulk import preview: eleven rows read from a pasted table" loading="lazy" style="object-fit:contain"></div></div></div>
 <div class="cap">The building blocks of a quote. Each is entered once and reused.</div>
@@ -484,7 +514,8 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <li>Designed for desktop and mobile</li>
 </ul>
 </div>
-<div style="margin-top:56px"><div class="win wl"><div class="bar"><i></i><i></i><i></i><span>Customer quote · PAN-2026-0030</span></div><img src="images/pan_m08-quote_01_page-desktop.webp" alt="The customer quote page in PAN's identity: project title, grouped packages and prices" loading="lazy" style="display:block;width:100%;height:auto;"></div></div>
+<div class="film-scene" data-scene="S11" style="margin-top:56px"><img class="film-poster" src="film/posters/S11.webp" alt="Animation: one click sends the quote through eight steps to a page, a phone view and a PDF, and the payment is confirmed" width="1280" height="720" loading="lazy" decoding="async"></div>
+<div style="margin-top:24px"><div class="win wl"><div class="bar"><i></i><i></i><i></i><span>Customer quote · PAN-2026-0030</span></div><img src="images/pan_m08-quote_01_page-desktop.webp" alt="The customer quote page in PAN's identity: project title, grouped packages and prices" loading="lazy" style="display:block;width:100%;height:auto;"></div></div>
 <div class="g2" style="margin-top:24px;align-items:start">
 <div><img src="images/pan_m08-quote_01_totals-pay.webp" alt="Quote terms, totals and the approve-and-pay button" loading="lazy" style="display:block;width:100%;height:auto;border-radius:6px"><div class="cap">Before: terms, totals and a single action.</div></div>
 <div><img src="images/pan_m08-quote_04_paid-desktop.webp" alt="The same quote after payment, marked as paid" loading="lazy" style="display:block;width:100%;height:auto;border-radius:6px"><div class="cap">After: Shopify reports the payment and the page says so.</div></div>
@@ -513,7 +544,8 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <li>637 automated tests, plus manual acceptance on a Shopify development store</li>
 </ul>
 </div>
-<div class="panel" style="margin-top:56px;background:#f3f3f3;border-radius:6px;padding:48px;box-sizing:border-box">
+<div class="film-scene" data-scene="S12" style="margin-top:56px"><img class="film-poster" src="film/posters/S12.webp" alt="Animation: locked revisions, verified totals and 637 automated tests" width="1280" height="720" loading="lazy" decoding="async"></div>
+<div class="panel" style="margin-top:24px;background:#f3f3f3;border-radius:6px;padding:48px;box-sizing:border-box">
 <div class="rh" style="font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#55555b;margin-bottom:22px">Who does what</div>
 <div class="g4 rh who" style="gap:16px">
 <div style="border:1px solid #BBBECD;border-radius:6px;padding:20px;color:#0A1538"><b style="font-size:17px;color:#919399">PAN's CRM</b><div style="margin-top:10px;font-size:14px;line-height:1.5;color:#55555b">Customer master data, subscriptions and renewals. PAN's own system; the app is built to connect to it.</div></div>
@@ -596,7 +628,7 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
 <div style="position:relative;overflow:hidden" data-norv><div class="big" data-slide="46" style="color:#fff">sizi korur. <em style="color:transparent;-webkit-text-stroke:1.5px rgba(255,255,255,.6)">sizi korur.</em> sizi korur.</div></div>
 <div class="wrap" style="position:relative;text-align:center">
 <h2 class="h2" style="margin:72px auto 0;max-width:900px;color:#fff">Same three letters. Now they <em>look like protection.</em></h2>
-<img src="images/pan_m13_01_city-dome-ai.webp" alt="A dome of light over the city at night, with the PAN siren in front" loading="lazy" style="display:block;width:100%;height:auto;aspect-ratio:21/9;object-fit:cover;object-position:center;border-radius:6px;margin:64px auto 0;max-width:1100px">
+<div class="film-scene" data-scene="S14" style="max-width:1100px;margin:64px auto 0"><img class="film-poster" src="images/pan_m13_01_city-dome-ai.webp" alt="A dome of light over the city at night, with the PAN siren in front; animated, the PAN logo builds over it, then the NuansLAB end card" loading="lazy" decoding="async"></div>
 </div>
 </section>
 
@@ -633,10 +665,10 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
   var skip=function(el){return el.closest('[data-norv]')};
   // text and small blocks rise in; pictures open up
   var txt=document.querySelectorAll('.eb,.h1,.h2,.lead,.p,.meta,.pill,.ls li,.num,.vl,.split h2,.split li,.step,.btn,.who>div,.kick,.cap,.two .card,.two .mid,.tab');
-  var pics=document.querySelectorAll('img,video,.ph,.navy,.panel,.win,.phone');
+  var pics=document.querySelectorAll('img,video,.ph,.navy,.panel,.win,.phone,.film-scene');
   var all=[];
   txt.forEach(function(el){ if(!skip(el)&&!el.closest('.navy')||el.classList.contains('step')){el.classList.add('rv');all.push(el);} });
-  pics.forEach(function(el){ if(!skip(el)&&!(el.parentElement&&el.parentElement.closest('.navy,.panel,.win,.phone,.reel'))){el.classList.add('rvi');all.push(el);} });
+  pics.forEach(function(el){ if(!skip(el)&&!(el.parentElement&&el.parentElement.closest('.navy,.panel,.win,.phone,.reel,.film-scene'))){el.classList.add('rvi');all.push(el);} });
   // stagger siblings
   all.forEach(function(el){ var sib=[].filter.call(el.parentElement.children,function(c){return c.classList.contains('rv')||c.classList.contains('rvi')}); el.style.setProperty('--i',Math.min(sib.indexOf(el),7)); });
   var io=new IntersectionObserver(function(es){es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); if(e.target.dataset.count) count(e.target); io.unobserve(e.target);} });},{rootMargin:'0px 0px -8% 0px',threshold:.08});
@@ -676,6 +708,8 @@ body{margin:0;background:var(--bg);color:#fff;font-family:var(--fb);-webkit-font
     tabs.forEach(function(t,k){ t.addEventListener('click',function(){ tabs.forEach(function(x,j){x.classList.toggle('on',j===k)}); panes.forEach(function(p,j){p.classList.toggle('on',j===k)}); }); }); });
 })();
 </script>
+<!-- the case film's scenes as live section visuals (built from _case-study/pan-page/build) -->
+<script src="js/film-scenes.js" defer></script>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":23200}}'>
